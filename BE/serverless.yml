@@ -1,0 +1,14 @@
+service: mighty-matcha-be
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+
+functions:
+  recieveOrder:
+    handler: src/handlers/recieve-order.recieveOrder
+    events:
+      - http:
+          method: post
+          path: /order
