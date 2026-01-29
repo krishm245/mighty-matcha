@@ -4,6 +4,26 @@ frameworkVersion: "3"
 provider:
   name: aws
   runtime: nodejs20.x
+  environment:
+    REDIS_HOST: ${ssm:/${self:service}/redis_endpoint}
+    REDIS_PORT: ${ssm:/${self:service}/redis_port}
+    PRODUCTS_TABLE_NAME: ${self:service}-products
+    ORDERS_TABLE_NAME: ${self:service}-orders
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - dynamodb:UpdateItem
+        - dynamodb:PutItem
+        - dynamodb:GetItem
+      Resource:
+        - arn:aws:dynamodb:${aws:region}:${aws:accountId}:table/${self:provider.environment.PRODUCTS_TABLE_NAME}
+        - arn:aws:dynamodb:${aws:region}:${aws:accountId}:table/${self:provider.environment.ORDERS_TABLE_NAME}
+  vpc:
+    securityGroupIds:
+      - ${ssm:/${self:service}/security_group_id}
+    subnetIds:
+      - ${ssm:/${self:service}/public_subnet_1}
+      - ${ssm:/${self:service}/public_subnet_2}
 
 functions:
   recieveOrder:

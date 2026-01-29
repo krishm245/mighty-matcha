@@ -103,6 +103,26 @@ resource "aws_dynamodb_table" "products" {
     type = "S"
   }
 
+  attribute {
+    name = "name"
+    type = "S"
+  }
+
+  attribute {
+    name = "description"
+    type = "S"
+  }
+
+  attribute {
+    name = "price"
+    type = "N"
+  } 
+
+  attribute {
+    name = "stock"
+    type = "N"
+  } 
+
   tags = {
     Name = "${var.project_name}-products"
   }
