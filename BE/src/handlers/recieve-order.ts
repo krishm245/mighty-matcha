@@ -1,6 +1,7 @@
 import { APIGatewayProxyHandler } from "aws-lambda";
 import Redis from "ioredis";
-import { DynamoDBClient, UpdateItemCommand } from "@aws-sdk/client-dynamodb";
+import { DynamoDBClient, PutItemCommand } from "@aws-sdk/client-dynamodb";
+import { randomUUID } from "crypto";
 
 const redis = new Redis({
   host: process.env.REDIS_HOST,
@@ -37,28 +38,28 @@ export const recieveOrder: APIGatewayProxyHandler = async (event) => {
       };
     }
 
-    // 2. Perform DynamoDB operation to reduce inventory
     try {
-      console.log(`Updating DynamoDB inventory for ${productId}`);
+      console.log(`Updating DynamoDB order status for ${productId}`);
+
+      const orderId = randomUUID();
+
       await dynamo.send(
-        new UpdateItemCommand({
-          TableName: process.env.PRODUCTS_TABLE_NAME,
-          Key: { id: { S: productId } },
-          UpdateExpression: "SET stock = stock - :q",
-          ExpressionAttributeValues: {
-            ":q": { N: quantity.toString() },
+        new PutItemCommand({
+          TableName: process.env.ORDERS_TABLE_NAME,
+          Item: {
+            id: { S: orderId },
+            productId: { S: productId },
+            quantity: { N: quantity.toString() },
+            createdAt: { S: new Date().toISOString() },
           },
-          ConditionExpression: "stock >= :q", // Safety check
         }),
       );
-
-      // Optionally save to orders table (omitted for brevity as per prompt focus on compensation)
 
       return {
         statusCode: 200,
         body: JSON.stringify({
-          message: "Order processed successfully",
-          remainingStock: newStock,
+          message: "Order placed successfully",
+          orderId: orderId,
         }),
       };
     } catch (dynamoError) {
