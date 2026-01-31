@@ -103,26 +103,6 @@ resource "aws_dynamodb_table" "products" {
     type = "S"
   }
 
-  attribute {
-    name = "name"
-    type = "S"
-  }
-
-  attribute {
-    name = "description"
-    type = "S"
-  }
-
-  attribute {
-    name = "price"
-    type = "N"
-  } 
-
-  attribute {
-    name = "stock"
-    type = "N"
-  } 
-
   tags = {
     Name = "${var.project_name}-products"
   }
@@ -159,6 +139,19 @@ resource "aws_elasticache_cluster" "redis" {
   port                 = 6379
   subnet_group_name    = aws_elasticache_subnet_group.main.name
   security_group_ids   = [aws_security_group.redis_sg.id]
+}
+
+# --- VPC Endpoint for DynamoDB ---
+resource "aws_vpc_endpoint" "dynamodb" {
+  vpc_id            = aws_vpc.main.id
+  service_name      = "com.amazonaws.${var.aws_region}.dynamodb"
+  vpc_endpoint_type = "Gateway"
+
+  route_table_ids = [aws_route_table.public.id]
+
+  tags = {
+    Name = "${var.project_name}-dynamodb-endpoint"
+  }
 }
 
 # --- SSM Parameters ---

@@ -1,9 +1,13 @@
-service: mighty-matcha-be
+service: mighty-matcha
 frameworkVersion: "3"
+
+plugins:
+  - serverless-esbuild
 
 provider:
   name: aws
   runtime: nodejs20.x
+  timeout: 30
   environment:
     REDIS_HOST: ${ssm:/${self:service}/redis_endpoint}
     REDIS_PORT: ${ssm:/${self:service}/redis_port}
@@ -32,3 +36,7 @@ functions:
       - http:
           method: post
           path: /order
+  restockQuantity:
+    handler: src/handlers/restock-quantity.restockQuantity
+    events:
+      - schedule: cron(0 9 * * ? *)
