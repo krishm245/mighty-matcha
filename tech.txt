@@ -1,0 +1,3 @@
+Frontend (FE): REACT
+Backend (BE): serverless framework
+Infrastructure (INFRA): terraform
