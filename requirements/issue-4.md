@@ -1,25 +1,28 @@
-# Issue 4: Add README.md
+# Issue 4: Add a new file called tech.txt
 
 ## Summary
-The project requires the creation of a `README.md` file to document the project. This file must include a specific section detailing that the frontend is built using Vite and React.
+A new file named `tech.txt` needs to be added to the repository containing specific technology stack information for the project.
 
 ## Requirements
-* A `README.md` file must be created in the root directory of the repository.
-* The `README.md` must contain a section explicitly stating that the frontend application utilizes Vite and React.
+*   A new file named `tech.txt` must be created in the repository root (or appropriate location, if specified later).
+*   The content of `tech.txt` must explicitly list the following technologies:
+    *   Frontend (FE): REACT
+    *   Backend (BE): serverless framework
+    *   Infrastructure (INFRA): terraform
 
 ## Acceptance Criteria
-* The `README.md` file exists in the repository root.
-* The content of `README.md` clearly states the technology stack for the frontend (Vite + React).
+*   The file `tech.txt` exists in the repository.
+*   The content of `tech.txt` exactly matches the specified structure and technologies.
 
 ## Test Expectations
-1. Verify the presence of `README.md` in the repository root.
-2. Open `README.md` and confirm the existence of a section or statement identifying the frontend as a Vite + React application.
+*   Verify the presence of `tech.txt` in the repository.
+*   Read the contents of `tech.txt` and confirm that "FE: REACT", "BE: serverless framework", and "INFRA: terraform" are present.
 
 ## Out of Scope
-* Detailed documentation of the backend architecture or functionality.
-* Comprehensive setup instructions (e.g., installation commands, environment variables) unless explicitly required by the initial scope.
+*   Modifying any existing files.
+*   Implementing any logic or functionality related to the listed technologies; this is purely documentation.
 
 ## Implementation Notes
-* The specific wording for the frontend technology declaration should be clear and concise.
-* Assumption: The README should be placed at the root level alongside other project files.
-* Assumption: The existing project structure does not necessitate a specific location for the README other than the root.
+*   The file should be placed in the root directory unless a specific directory structure is mandated by other project conventions.
+*   The content should be formatted clearly, matching the provided structure (e.g., using the provided key-value format).
+*   *Assumption: The required format for the content is a simple line-by-line listing as provided in the original request.*
